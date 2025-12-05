@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Phadnis | UX Design Student</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ux-black': '#0a0a0a',
+                        'ux-dark': '#121212',
+                        'ux-accent': '#6366f1', // Indigo-500
+                        'ux-gray': '#a1a1aa',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Abstract Background Generator */
+        .hero-bg {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Grain texture overlay */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Reveal on Scroll Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover Effects */
+        .project-card:hover .card-img {
+            transform: scale(1.05);
+        }
+        .project-card:hover .card-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-ux-black text-white font-sans antialiased overflow-x-hidden selection:bg-ux-accent selection:text-white">
+
+    <!-- Noise Texture Overlay -->
+    <div class="noise"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-serif font-bold tracking-tighter hover:text-ux-accent transition-colors z-50">RP.</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-12 text-sm uppercase tracking-widest font-light">
+                <a href="#home" class="hover:text-ux-accent transition-colors">Home</a>
+                <a href="#portfolio" class="hover:text-ux-accent transition-colors">Work</a>
+                <a href="#about" class="hover:text-ux-accent transition-colors">Process</a>
+                <a href="#contact" class="hover:text-ux-accent transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden z-50 text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-ux-black flex flex-col justify-center items-center space-y-8 transform translate-x-full transition-transform duration-300 md:hidden z-40">
+            <a href="#home" class="mobile-link text-3xl font-serif hover:text-ux-accent">Home</a>
+            <a href="#portfolio" class="mobile-link text-3xl font-serif hover:text-ux-accent">Work</a>
+            <a href="#about" class="mobile-link text-3xl font-serif hover:text-ux-accent">Process</a>
+            <a href="#contact" class="mobile-link text-3xl font-serif hover:text-ux-accent">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative px-6">
+        <!-- Animated Blobs -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <p class="text-ux-gray uppercase tracking-[0.2em] mb-4 text-sm reveal">Hello, I'm Riya Phadnis</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-8 leading-tight reveal" style="transition-delay: 100ms;">
+                Designing chaos into <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">clarity.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-ux-gray max-w-2xl mx-auto mb-12 leading-relaxed reveal" style="transition-delay: 200ms;">
+                I am a UX design student passionate about empathy-driven solutions, sleek interfaces, and bridging the gap between human needs and digital products.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center reveal" style="transition-delay: 300ms;">
+                <a href="#portfolio" class="px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-gray-200 transition-colors w-full md:w-auto">
+                    View My Best Work
+                </a>
+                <a href="#contact" class="px-8 py-4 border border-white/20 text-white font-semibold rounded-full hover:bg-white/10 transition-colors w-full md:w-auto">
+                    Let's Talk
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
+            <i class="fas fa-arrow-down"></i>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 px-6 bg-ux-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16 reveal">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Selected Works</h2>
+                    <p class="text-ux-gray">A curated gallery of my academic and personal projects.</p>
+                </div>
+                <div class="hidden md:block text-ux-gray">
+                    <span>01</span> / 03
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+
+                <!-- Project 1: TimeTails -->
+                <!-- Converted to anchor tag. Replace href="#" with actual project URL -->
+                <a href="https://www.behance.net/gallery/224912027/TimeTails-Interactive-Educational-app" target="_blank" class="project-card group cursor-pointer reveal block">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-end p-8 card-overlay">
+                            <span class="px-4 py-2 bg-white text-black text-sm font-bold rounded-full">View Case Study</span>
+                        </div>
+                        <img src="cover image timetails.png" 
+                             alt="Mobile App Interface" 
+                             class="card-img w-full h-full object-cover transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-ux-accent transition-colors">TimeTails</h3>
+                            <p class="text-ux-gray text-sm">UX Research • UI Design • Prototyping</p>
+                        </div>
+                        <i class="fas fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform duration-300 text-ux-gray group-hover:text-white"></i>
+                    </div>
+                </a>
+
+                <!-- Project 2: EatSure Redesign -->
+                <!-- Converted to anchor tag. Replace href="#" with actual project URL -->
+                <a href="https://www.behance.net/gallery/224724169/EatSure-Redesign-Cognitive-Ergonomics" target="_blank" class="project-card group cursor-pointer reveal block" style="transition-delay: 100ms;">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-end p-8 card-overlay">
+                            <span class="px-4 py-2 bg-white text-black text-sm font-bold rounded-full">View Case Study</span>
+                        </div>
+                        <img src="EatSure_cover_image.png" 
+                             alt="EatSure Redesign" 
+                             class="card-img w-full h-full object-cover transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-ux-accent transition-colors">EatSure Redesign</h3>
+                            <p class="text-ux-gray text-sm">Web Design • Information Architecture</p>
+                        </div>
+                        <i class="fas fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform duration-300 text-ux-gray group-hover:text-white"></i>
+                    </div>
+                </a>
+
+                <!-- Project 3: Dark Patterns -->
+                <!-- Converted to anchor tag. Replace href="#" with actual project URL -->
+                <a href="https://drive.google.com/file/d/1JynsheYgI5Wu5N9uP5cLv9LPoM5pBBsl/view" target="_blank" class="project-card group cursor-pointer reveal block">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6">
+                         <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 flex items-end p-8 card-overlay">
+                            <span class="px-4 py-2 bg-white text-black text-sm font-bold rounded-full">View Case Study</span>
+                        </div>
+                        <img src="cover_page_ofd.png" 
+                             alt="Dashboard Design" 
+                             class="card-img w-full h-full object-cover transition-transform duration-700 ease-out">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-ux-accent transition-colors">Dark Patterns in OFD apps</h3>
+                            <p class="text-ux-gray text-sm">Data Visualization • Interaction Design</p>
+                        </div>
+                        <i class="fas fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform duration-300 text-ux-gray group-hover:text-white"></i>
+                    </div>
+                </a>
+
+                <!-- Project 4: Coming Soon (Not a link) -->
+                <article class="project-card group cursor-default reveal" style="transition-delay: 100ms;">
+                    <div class="relative overflow-hidden rounded-2xl aspect-[4/3] mb-6 bg-ux-dark flex items-center justify-center border border-white/10 group-hover:border-ux-accent/50 transition-colors">
+                        <div class="text-center p-8">
+                            <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4 text-ux-accent">
+                                <i class="fas fa-lock text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Coming Soon</h3>
+                            <p class="text-ux-gray text-sm">Currently crafting something amazing.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Process Section -->
+    <section id="about" class="py-24 px-6 bg-ux-dark relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-black/50 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Content -->
+                <div class="reveal">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">More than just pixels.</h2>
+                    <p class="text-ux-gray text-lg mb-6 leading-relaxed">
+                        I believe that great design happens at the intersection of logic and creativity. My process is non-linear but structured, ensuring that every design decision is backed by user data and intent.
+                    </p>
+                    <p class="text-ux-gray text-lg mb-8 leading-relaxed">
+                        When I'm not in Figma or collecting user feedback, I'm exploring architectural photography or coding simple front-end experiments (like this portfolio!).
+                    </p>
+
+                    <!-- Process Steps -->
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full border border-ux-accent flex items-center justify-center text-ux-accent font-bold shrink-0 mr-4">01</div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Discover</h4>
+                                <p class="text-sm text-ux-gray">User interviews, competitive analysis, and empathy mapping.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center text-gray-500 font-bold shrink-0 mr-4">02</div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Define</h4>
+                                <p class="text-sm text-ux-gray">Personas, user stories, and problem statements.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 rounded-full border border-gray-700 flex items-center justify-center text-gray-500 font-bold shrink-0 mr-4">03</div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Design & Iterate</h4>
+                                <p class="text-sm text-ux-gray">Wireframing, prototyping, usability testing, and refining.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image/Artistic Side -->
+                <div class="relative reveal h-full min-h-[500px]" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-ux-accent/20 to-purple-500/20 rounded-2xl transform rotate-3"></div>
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Designer working" 
+                         class="relative w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-500 shadow-2xl">
+                    
+                    <!-- Floating Tag -->
+                    <div class="absolute -bottom-6 -left-6 bg-white text-black p-6 rounded-lg shadow-xl max-w-xs hidden md:block">
+                        <p class="font-serif italic text-lg">"Design is intelligence made visible."</p>
+                        <p class="text-xs text-gray-500 mt-2 uppercase tracking-wide">— Alina Wheeler</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-ux-black">
+        <div class="max-w-3xl mx-auto text-center reveal">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-4">Let's create together.</h2>
+            <p class="text-ux-gray mb-12">I'm currently open for internships and freelance projects.</p>
+            
+            <form id="contactForm" class="space-y-8 text-left max-w-xl mx-auto">
+                <div class="group relative">
+                    <input type="text" id="name" required
+                           class="w-full bg-transparent border-b border-gray-700 py-4 text-white outline-none focus:border-ux-accent transition-colors peer placeholder-transparent">
+                    <label for="name" class="absolute left-0 top-4 text-gray-500 transition-all peer-focus:-top-2 peer-focus:text-xs peer-focus:text-ux-accent peer-valid:-top-2 peer-valid:text-xs peer-valid:text-gray-500 cursor-text">
+                        Your Name
+                    </label>
+                </div>
+
+                <div class="group relative">
+                    <input type="email" id="email" required
+                           class="w-full bg-transparent border-b border-gray-700 py-4 text-white outline-none focus:border-ux-accent transition-colors peer placeholder-transparent">
+                    <label for="email" class="absolute left-0 top-4 text-gray-500 transition-all peer-focus:-top-2 peer-focus:text-xs peer-focus:text-ux-accent peer-valid:-top-2 peer-valid:text-xs peer-valid:text-gray-500 cursor-text">
+                        Your Email
+                    </label>
+                </div>
+
+                <div class="group relative">
+                    <textarea id="message" rows="4" required
+                           class="w-full bg-transparent border-b border-gray-700 py-4 text-white outline-none focus:border-ux-accent transition-colors peer placeholder-transparent resize-none"></textarea>
+                    <label for="message" class="absolute left-0 top-4 text-gray-500 transition-all peer-focus:-top-2 peer-focus:text-xs peer-focus:text-ux-accent peer-valid:-top-2 peer-valid:text-xs peer-valid:text-gray-500 cursor-text">
+                        Tell me about the project
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full bg-white text-black font-bold py-4 rounded-full hover:bg-gray-200 transition-transform hover:scale-[1.02] active:scale-95 mt-8">
+                    Send Message
+                </button>
+            </form>
+
+            <div class="mt-16 flex justify-center space-x-8">
+                <a href="https://www.linkedin.com/in/riya-phadnis-3772b8314/" target="_blank" class="text-2xl text-gray-500 hover:text-white transition-colors"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:riyaphadnis1@gmail.com" class="text-2xl text-gray-500 hover:text-white transition-colors"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.behance.net/riyaphadnis" target="_blank" class="text-2xl text-gray-500 hover:text-white transition-colors"><i class="fab fa-behance"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 text-center text-sm text-gray-600">
+        <p>&copy; 2025 Riya Phadnis. Designed with care.</p>
+    </footer>
+
+    <!-- Notification Toast (Hidden by default) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-white text-black px-6 py-4 rounded-lg shadow-2xl transform translate-y-24 transition-transform duration-300 z-50 flex items-center">
+        <i class="fas fa-check-circle text-green-500 mr-3 text-xl"></i>
+        <div>
+            <h4 class="font-bold text-sm">Message Sent!</h4>
+            <p class="text-xs text-gray-600">I'll get back to you soon.</p>
+        </div>
+    </div>
+
+    <script>
+        // 1. Navigation Background on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-ux-black/90', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-ux-black/90', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('translate-x-full');
+            // Toggle icon
+            if (menu.classList.contains('translate-x-full')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('translate-x-full');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // 3. Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 4. Form Handling
+        const form = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate sending
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Show toast
+                toast.classList.remove('translate-y-24');
+                
+                // Reset form
+                form.reset();
+                btn.innerText = originalText;
+                btn.disabled = false;
+
+                // Hide toast after 3 seconds
+                setTimeout(() => {
+                    toast.classList.add('translate-y-24');
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
